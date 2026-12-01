@@ -1,4 +1,4 @@
-let items = [
+const items = [
   "Сделать проектную работу",
   "Полить цветы",
   "Пройти туториал по Реакту",
@@ -41,12 +41,12 @@ function createItem(item) {
   });
 
   editButton.addEventListener("click", () => {
-    textElement.setAttribute("contenteditable", "true");
+    textElement.setAttribute("contenteditable", "");
     textElement.focus();
   });
 
   textElement.addEventListener("blur", () => {
-    textElement.setAttribute("contenteditable", "false");
+    textElement.removeAttribute("contenteditable");
     const items = getTasksFromDOM();
     saveTasks(items);
   });
@@ -73,12 +73,10 @@ formElement.addEventListener("submit", (event) => {
   event.preventDefault();
   const item = inputElement.value;
   listElement.prepend(createItem(item));
-  items = getTasksFromDOM();
-  saveTasks(items);
+  saveTasks(getTasksFromDOM());
   inputElement.value = "";
 });
 
-items = loadTasks();
-items.forEach((item) => {
+loadTasks().forEach((item) => {
   listElement.append(createItem(item));
 });
